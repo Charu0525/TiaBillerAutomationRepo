@@ -1,4 +1,4 @@
-package pages;
+package com.tiatech.pages;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -82,8 +82,11 @@ public class LoginPage {
         password.sendKeys(pwd);
     }
 
-    public void clickLogin() {
-        wait.until(ExpectedConditions.visibilityOf(loginBtn));
+    public void clickLogin() throws InterruptedException {
+
+        //wait.until(ExpectedConditions.visibilityOf(loginBtn));
+        Thread.sleep(1000);
         loginBtn.click();
+
     }
 }

@@ -1,54 +1,37 @@
-package stepdefinitions;
+package com.tiatech.stepdefinitions;
 
-import io.cucumber.java.PendingException;
+import com.tiatech.pages.LoginPage;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.testng.Assert;
 
-/**
- * Step definitions for login feature.
- */
 public class LoginSteps {
 
-    /**
-     * Navigates to the login page.
-     */
+    LoginPage loginPage;
+
     @Given("user navigates to login page")
-    public void navigate() {
+    public void NavigateToURL() {
+        com.tiatech.Utils.DriverFactory DriverFactory;
+        com.tiatech.Utils.DriverFactory.getDriver().get("https://tiabilleruat.tiatech.net/login");
+        loginPage = new LoginPage(com.tiatech.Utils.DriverFactory.getDriver());
     }
 
-    /**
-     * Enters the username.
-     *
-     * @param username the username to enter
-     */
-    @When("user enters username {string}")
-    public void enterUsername(String username) {
+    @When("user enters username")
+    public void user_enters_username() {
+        loginPage.enterUsername("jayrambv2");
     }
 
-    /**
-     * Enters the password.
-     *
-     * @param password the password to enter
-     */
-    @When("user enters password {string}")
-    public void enterPassword(String password) {
-    }
-
-    /**
-     * Clicks the login button.
-     */
-    @Then("user should be logged in successfully")
-    public void verifyLogin() {
-        Assert.assertTrue(true);
+    @And("user enters password")
+    public void user_enters_password() {
+        loginPage.enterPassword("Jayaram@54321");
     }
 
     @And("user clicks on login button")
-    public void userClicksOnLoginButton() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new PendingException();
-    }
-}
+    public void user_clicks_login() throws InterruptedException {
+        Thread.sleep(1000);
+        loginPage.clickLogin();
 
+    }
+
+
+}
