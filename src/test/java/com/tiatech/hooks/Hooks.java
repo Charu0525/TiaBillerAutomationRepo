@@ -28,6 +28,7 @@ public class Hooks {
 
         driver = new FirefoxDriver(options);
         driver.manage().window().maximize(); // Firefox needs this explicitly
+        driver.get("https://tiabilleruat.tiatech.net/login");
     }
 
     @After
