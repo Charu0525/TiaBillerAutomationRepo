@@ -9,6 +9,7 @@ import io.cucumber.testng.CucumberOptions;
                 "com.tiatech.stepdefinitions",
                 "com.tiatech.hooks"
         },
+        tags = "@Smoke",
         plugin = {
                 "pretty",
                 "html:target/cucumber-reports/cucumber.html",

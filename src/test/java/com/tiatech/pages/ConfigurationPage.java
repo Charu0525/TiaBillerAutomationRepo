@@ -26,6 +26,7 @@ public class ConfigurationPage {
     private final By providerNameInput = By.xpath("//input[@placeholder='Provider Name']");
     private final By searchButton = By.xpath("//button[contains(.,'Search')]");
     private final By searchResultsTable = By.xpath("//span[contains(.,'Dave Walker')][1]");
+    private final By addButton = By.xpath("(//div[@class='bg-form frm-spc']//button)[6]");
 
 
     LoginPage loginPage;
@@ -97,17 +98,34 @@ public class ConfigurationPage {
         }
     }
 
-    public void enterProviderDetailsAndSearch() {
+    public boolean areSearchElementsVisible() {
         WebElement providerInput = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(providerNameInput)
         );
+        WebElement searchBtn = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(searchButton)
+        );
+        return providerInput.isDisplayed() && searchBtn.isDisplayed();
+    }
+
+    public void enterProviderDetailsAndSearch() {
+        WebElement providerInput = wait.until(ExpectedConditions.visibilityOfElementLocated(providerNameInput));
         providerInput.sendKeys("Dave Walker");
 
-        WebElement searchBtn = wait.until(
-                ExpectedConditions.elementToBeClickable(searchButton)
-        );
-        ((JavascriptExecutor) driver)
-                .executeScript("arguments[0].click();", searchBtn);
+        WebElement searchBtn = wait.until(ExpectedConditions.elementToBeClickable(searchButton));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", searchBtn);
+    }
+
+    public boolean isAddButtonEnabled() {
+        WebElement addBtn = wait.until(ExpectedConditions.visibilityOfElementLocated(addButton));
+        if (addBtn.isEnabled()) {
+            System.out.println("Add button is enabled");
+            return true;
+        } else {
+            System.out.println("Add button is not enabled");
+            return false;
+
+        }
     }
 
     public void verifySearchResults() {
@@ -132,3 +150,5 @@ public class ConfigurationPage {
 
     }
 }
+
+

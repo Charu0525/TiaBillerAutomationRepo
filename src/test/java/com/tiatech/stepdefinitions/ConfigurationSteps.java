@@ -8,6 +8,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
 
 public class ConfigurationSteps {
 
@@ -29,6 +30,19 @@ public class ConfigurationSteps {
     @Given("user logins with valid credentials")
     public void user_logs_in_with_valid_credentials() throws InterruptedException {
         loginPage.login("jayrambv2", "Jayaram@54321");
+
+    }
+
+    @And("Provider search fields should be visible")
+    public void providerSearchFieldsShouldBeVisible() {
+        configurationPage.areSearchElementsVisible();
+        Assert.assertTrue(configurationPage.areSearchElementsVisible(), "Provider search fields are not visible");
+    }
+
+    @And("Add button should be enabled")
+    public void addButtonShouldBeEnabled() {
+        configurationPage.isAddButtonEnabled();
+        Assert.assertTrue(configurationPage.isAddButtonEnabled(), "Add button is not enabled");
     }
 
     @When("user opens menu bar and navigates to Referring Provider Management")
